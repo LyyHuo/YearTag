@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="km"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car Year Tag – Print</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Kantumruy+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div class="ui">
+<div class="hd"><h1 data-t="title">Year Tag – fill in &amp; print</h1><div class="lang"><button class="lg" data-l="km">ខ្មែរ</button><button class="lg" data-l="en">EN</button></div></div>
+<div class="tags"><span id="tabs"></span><button type="button" class="chip" id="deltag" data-t="del" style="display:none">Delete</button></div>
+<div class="form">
+<details class="grp" open><summary class="sec" data-t="sec_c">Tag details</summary><div class="gbody">
+<label><span data-t="lbl_y">Year</span><span class="yrow"><button type="button" class="ystep" data-d="-1" title="-1">&#8249;</button><select id="fy"></select><button type="button" class="ystep" data-d="1" title="+1">&#8250;</button></span><span class="chips ychips"><button type="button" class="chip" data-y="2012">2012</button><button type="button" class="chip" data-y="2013">2013</button><button type="button" class="chip" data-y="2015">2015</button></span></label>
+<label><span data-t="lbl_v4">VIN (last 4, big)</span><input id="f4" maxlength="4" inputmode="numeric" pattern="[0-9]*" data-p="ph_v4" autocomplete="off"></label>
+<label class="w dealer"><span data-t="lbl_l">Dealer</span><input id="fl" maxlength="3" data-p="ph_l" autocomplete="off"><span class="chips"><button type="button" class="chip" data-set="fl" data-val="R">R</button><button type="button" class="chip" data-set="fl" data-val="P">P</button><button type="button" class="chip" data-set="fl" data-val="T">T</button><button type="button" class="chip" data-set="fl" data-val="H">H</button></span></label>
+<label class="w"><span data-t="lbl_ls">Dealer size</span><input id="ls" type="hidden" value="62"><span class="chips szc" data-for="ls"><button type="button" class="chip" data-v="45">XXS</button><button type="button" class="chip" data-v="62">XS</button><button type="button" class="chip" data-v="81">S</button><button type="button" class="chip" data-v="100">M</button></span></label>
+<label class="w"><span data-t="lbl_m">Car model</span><input id="fm" data-p="ph_m" autocomplete="off"><span class="chips"><button type="button" class="chip" data-m="TOYOTA ALPHARD">TOYOTA ALPHARD</button><button type="button" class="chip" data-m="MERCEDES-BENZ">MERCEDES-BENZ</button><button type="button" class="chip" data-m="JEEP">JEEP</button></span></label>
+<label class="w"><span data-t="lbl_p">Plate / ស្លាកលេខ</span><input id="fp" data-p="ph_p" autocomplete="off"><span class="chips"><button type="button" class="chip" data-pfx="ភ្នំពេញ">ភ្នំពេញ</button><button type="button" class="chip" data-pfx="កម្ពុជា">កម្ពុជា</button></span></label>
+<label class="w cl"><span data-t="lbl_vf">Full VIN (small)</span><span class="cnt" id="cv">0/17</span><input id="fv" maxlength="17" autocomplete="off" autocapitalize="characters" spellcheck="false" data-p="ph_vf"></label>
+<label class="w"><span data-t="lbl_d">Purchase date / ថ្ងៃទិញចូល (prints as DDMMYY)</span><input id="fd" type="date"></label>
+<label class="w"><span data-t="lbl_k">QR link (paste URL → QR is made automatically)</span><input id="fk" type="url" inputmode="url" data-p="ph_k"></label>
+<label class="w"><span data-t="lbl_qs">QR size</span><input id="qs" type="hidden" value="100"><span class="chips szc" data-for="qs"><button type="button" class="chip" data-v="62">XS</button><button type="button" class="chip" data-v="81">S</button><button type="button" class="chip" data-v="100">M</button><button type="button" class="chip" data-v="119">L</button></span></label>
+</div></details>
+<details class="grp"><summary class="sec" data-t="sec_s">Style</summary><div class="gbody">
+<div class="tpl"><label><span data-t="lbl_tpl">Template</span></label><span class="chips"><button type="button" class="chip" data-tpl="classic"><i class="tsw" style="background:linear-gradient(135deg,#ee0000 50%,#f4a628 50%)"></i><span data-t="tp_classic">Red &amp; gold</span></button><button type="button" class="chip" data-tpl="blue"><i class="tsw" style="background:linear-gradient(135deg,#0a4fd6 50%,#ffffff 50%)"></i><span data-t="tp_blue">Blue</span></button><button type="button" class="chip" data-tpl="green"><i class="tsw" style="background:linear-gradient(135deg,#0b8a3e 50%,#f2d12b 50%)"></i><span data-t="tp_green">Green</span></button><button type="button" class="chip" data-tpl="black"><i class="tsw" style="background:linear-gradient(135deg,#111111 50%,#ffffff 50%)"></i><span data-t="tp_black">Black</span></button><button type="button" class="chip" data-tpl="mono"><i class="tsw" style="background:linear-gradient(135deg,#000000 50%,#777777 50%)"></i><span data-t="tp_mono">Mono</span></button></span></div>
+<label><span data-t="lbl_ys">Year size</span><input id="ys" type="range" min="40" max="130" value="100"></label>
+<label><span data-t="lbl_yy">Year position</span><input id="yy" type="range" min="-30" max="30" step="0.5" value="0"></label>
+<label><span data-t="lbl_ms">Model size</span><input id="ms" type="range" min="40" max="150" value="100"></label>
+<label><span data-t="lbl_my">Model position</span><input id="my" type="range" min="-30" max="30" step="0.5" value="0"></label>
+<input id="vs" type="hidden" value="100">
+<label><span data-t="lbl_sw">Year stroke</span> <span id="swv">4.0 mm</span><input id="sw" type="range" min="0" max="10" step="0.1" value="4"></label>
+<label><span data-t="lbl_lc">Letter color</span><input id="lc" type="color" value="#ffffff" style="height:40px;padding:3px"></label>
+<label><span data-t="lbl_tc">Corner color</span><input id="tc" type="color" value="#ee0000" style="height:40px;padding:3px"></label>
+<label class="w"><span data-t="lbl_yc">Year color</span><input id="yc" type="color" value="#f4a628" style="height:40px;padding:3px"></label>
+<label class="w"><span data-t="lbl_sc">Stroke color</span><input id="sc" type="color" value="#000000" style="height:40px;padding:3px"></label>
+</div></details>
+<div class="acts"><button type="button" id="dl" data-t="dl" style="display:none">Download PDF</button><button type="button" id="dlp" data-t="dlp" style="display:none">Download Photo(s)</button><button type="button" id="addtag" data-t="add">+ Create new tag</button><button type="button" id="rst" data-t="rst">Start over</button></div>
+</div>
+<p class="note" data-t="note">Prints A4 landscape, no margins, one tag per page. Print and Download PDF include every tag. If Print does nothing here, open this page in your phone browser, or use Share → Print.</p>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="holder"><div id="sheet">
+<div id="tri"></div><div id="let"></div>
+<img id="qr" alt="QR" src="img/qr-default.jpg">
+<div id="model" class="c"></div><div id="year" class="c"></div><div id="vin4"></div><div id="small"></div>
+</div></div>
+<div id="printArea"></div>
+<script src="js/app.js"></script></body></html>
